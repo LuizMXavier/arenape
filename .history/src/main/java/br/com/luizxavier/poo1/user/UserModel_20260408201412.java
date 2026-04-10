@@ -1,0 +1,22 @@
+package br.com.luizxavier.poo1.user;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.Data;
+
+@Data
+@Entity(name="users")
+public class UserModel {
+
+    private String name;
+    private String email;
+    @Id
+    private String cpf;
+    private String password;
+
+    @
+    private LocalDateTime createdAt;
+    
+}

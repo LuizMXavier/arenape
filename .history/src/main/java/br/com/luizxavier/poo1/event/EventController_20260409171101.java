@@ -1,0 +1,35 @@
+package br.com.luizxavier.poo1.event;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+
+@RestController
+@RequestMapping("/events")
+public class EventController {
+
+    @Autowired
+    private EventRepository eventRepository;
+    
+    @PostMapping("/")
+    public ResponseEntity createEvent(@RequestBody EventModel eventModel, HttpServletRequest request) {
+        Object idUserAttr = request.getAttribute("idUser");
+        
+        if (idUserAttr == null) {
+            // Trate o erro ou lance uma exceção de não autorizado
+            throw new RuntimeException("Usuário não autenticado no request");
+        }
+
+        var 
+
+        eventModel.setIdUser(idUserAttr.toString());
+        return this.eventRepository.save(eventModel);
+    }    
+
+}

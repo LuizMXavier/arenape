@@ -1,0 +1,16 @@
+package br.com.luizxavier.poo1.utils;
+
+import jakarta.validation.metadata.PropertyDescriptor;
+
+public class Utils {
+
+    public String[] getNullPropertyNames(Object source) {
+        final BeanWrapper src = new BeanWrapperImpl(source);
+        
+        PropertyDescriptor[] pds = src.getPropertyDescriptors();
+
+        Set<String> emptyNames = new HashSet<String>();
+        for (PropertyDescriptor pd : pds) {
+            
+        
+}

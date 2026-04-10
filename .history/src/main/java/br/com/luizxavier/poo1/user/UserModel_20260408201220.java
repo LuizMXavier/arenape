@@ -1,0 +1,16 @@
+package br.com.luizxavier.poo1.user;
+
+import jakarta.persistence.Entity;
+import lombok.Data;
+
+@Data
+@Entity(name="users")
+public class UserModel {
+
+    private String name;
+    private String email;
+    @
+    private String cpf;
+    private String password;
+    
+}

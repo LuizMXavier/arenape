@@ -1,0 +1,40 @@
+package br.com.luizxavier.poo1.event;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.*; 
+import org.hibernate.validator.constraints.URL;
+import lombok.Data;
+
+@Data
+@Entity(name="events")
+public class EventModel {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID) // Alterado para o padrão moderno
+    private UUID id;
+
+
+    private String nome;
+
+    private LocalDate data;
+
+    private String categoria;
+
+    private String descricao;
+
+    private Integer ingressosTotal;
+
+    @NotNull(message = "Informe 0 se nenhum ingresso foi vendido.")
+    @Min(value = 0, message = "A quantidade de ingressos vendidos não pode ser negativa.")
+    private Integer ingressosVendidos;
+
+    @URL(message = "A URL da imagem deve ser um endereço web válido (ex: http://...).")
+    private String imagemUrl;
+}

@@ -1,0 +1,46 @@
+package br.com.luizxavier.poo1.event;
+
+import java.time.LocalDateTime;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.graphql.GraphQlProperties;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+
+@RestController
+@RequestMapping("/events")
+public class EventController {
+
+    @Autowired
+    private EventRepository eventRepository;
+    
+    @PostMapping("/")
+    public ResponseEntity createEvent(@RequestBody EventModel eventModel, HttpServletRequest request) {
+        Object idUserAttr = request.getAttribute("idUser");
+        
+        if (idUserAttr == null) {
+            // Trate o erro ou lance uma exceção de não autorizado
+            throw new RuntimeException("Usuário não autenticado no request");
+        }
+
+        var currentDate = LocalDateTime.now();
+        if(currentDate.isAfter(eventModel.getData())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("A data do evento deve ser futura");
+            
+        }
+
+        eventModel.setIdUser(idUserAttr.toString());
+        var eventCreated = this.eventRepository.save(eventModel);
+        return ResponseEntity.status(HttpStatus.OK).body(eventCreated);
+    }    
+
+    public void event(GraphQlProperties.Http)
+
+}
